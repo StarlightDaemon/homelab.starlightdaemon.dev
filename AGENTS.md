@@ -36,7 +36,7 @@ This file and `.raiden/state/` are authoritative for this repo. Read in this ord
 2. The `## Active` section at the top of `.raiden/state/OPEN_LOOPS.md`: open, deferred and held items (statuses: `open`, `deferred`, `held: <who>`, `no-action`, `accepted`, `closed`).
 3. Only when needed: `DECISIONS.md` (IDs `D-0xx`) and `WORK_LOG.md` (history and evidence).
 
-Current picture: one item held for the owner. OL-001 (integrating the network map into the live site) waits for the owner to review `network-map/`; an agent can do the work once it's approved. OL-002 is closed.
+Current picture: two items held for the owner. OL-001 (integrating the network map into the live site) waits for the owner to review `network-map/`; an agent can do the work once it's approved. OL-003 (Windows-era tooling and notes, each flagged for removal) waits for the owner's keep-or-remove decision per item. OL-002 is closed.
 
 Update `CURRENT_STATE.md` and `OPEN_LOOPS.md` when you finish or pause work. Keep one home per fact and link evidence; don't paste it in. Never renumber or reuse a loop or decision ID. Medium+ audit findings become loops.
 

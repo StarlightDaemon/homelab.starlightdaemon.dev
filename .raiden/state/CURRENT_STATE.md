@@ -25,6 +25,7 @@ homelab.starlightdaemon.dev is a standalone static site documenting the Starligh
 ## Open Items
 
 - OL-001
+- OL-003
 
 ## Known Constraints
 

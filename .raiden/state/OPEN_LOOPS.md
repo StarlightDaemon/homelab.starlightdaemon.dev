@@ -5,6 +5,7 @@
 ## Active
 
 - **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: the owner reviews `network-map/` and approves integration (the live files are locked until then). OL-002 is closed.
+- **OL-003 · held: owner · gate: owner** · Necessity review of Windows-era tooling and notes, each item flagged for removal if no longer needed. Restarts when: the owner decides keep or remove per item (W1–W3 below); an agent then makes the removals.
 
 ## OL-001
 
@@ -37,3 +38,34 @@
 - Not in scope of this closure: `network-map/` remains deliberately unpublished
   at repo root, gated on operator approval by D-003 and OL-001. That is a
   separate live loop and is untouched here.
+
+## OL-003
+
+- Title: Necessity review of Windows-era tooling and notes
+- Status: held: owner (keep or remove each item below)
+- Gate: operator
+- Origin: 2026-12-03 sweep after the repo moved from a Windows checkout to
+  Linux. The repo has no Windows scripts (no PowerShell, batch, registry or
+  shortcut files) and nothing Windows-specific in CI. What remains is
+  listed below, grouped by category. Each item is flagged for removal once
+  the owner confirms it is no longer needed.
+- Items:
+  - **W1 · line-ending (CRLF) workaround, docs** · `AGENTS.md`, "Run and
+    test": the paragraph saying the standalone check fails on Windows with
+    `core.autocrlf` on. Needed only while anyone runs the check from a
+    Windows checkout. Remove if not; the alternative that makes it moot on
+    every OS is a `.gitattributes` with `* text=auto eol=lf`.
+    Recommendation: remove (or replace with `.gitattributes`).
+  - **W2 · line-ending tolerance, code** · `scripts/verify-standalone.sh`,
+    CNAME check: `tr -d '\r\n'` also strips a Windows carriage return.
+    Costs nothing and the newline strip is needed anyway.
+    Recommendation: keep.
+  - **W3 · Windows Explorer ignore rule** · `.gitignore`: `Thumbs.db`.
+    Harmless and free; protects against a stray file if anyone edits from
+    Windows again. Recommendation: keep unless the repo should list only
+    rules for platforms in use.
+- Out of scope (history, not tooling): `WORK_LOG.md` entries about earlier
+  machine moves. Workspace-level Windows-era notes and backups live outside
+  the repo and are tracked in the workspace hand-over notes.
+- Success condition: each item has a keep or remove decision; removals are
+  merged and the standalone check passes.
