@@ -4,8 +4,7 @@
 
 ## Active
 
-- **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: the owner reviews `network-map/` and approves integration (the live files are locked until then). OL-002 is closed.
-- **OL-003 · held: owner · gate: owner** · Necessity review of Windows-era tooling and notes, each item flagged for removal if no longer needed. Restarts when: the owner decides keep or remove per item (W1–W3 below); an agent then makes the removals.
+- **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: the owner reviews `network-map/` and approves integration (the live files are locked until then). OL-002 and OL-003 are closed.
 
 ## OL-001
 
@@ -42,7 +41,7 @@
 ## OL-003
 
 - Title: Necessity review of Windows-era tooling and notes
-- Status: held: owner (keep or remove each item below)
+- Status: **closed 2026-12-03 — owner decided each item (W1 removed; W2, W3 kept).**
 - Gate: operator
 - Origin: 2026-12-03 sweep after the repo moved from a Windows checkout to
   Linux. The repo has no Windows scripts (no PowerShell, batch, registry or
@@ -69,3 +68,10 @@
   the repo and are tracked in the workspace hand-over notes.
 - Success condition: each item has a keep or remove decision; removals are
   merged and the standalone check passes.
+- Disposition (owner, 2026-12-03, accepting the recommendations above):
+  - W1: removed from `AGENTS.md`. The repo is checked out with LF endings
+    and no Windows checkout is in use.
+  - W2: kept (harmless; the newline strip is needed anyway).
+  - W3: kept (harmless ignore rule).
+  - Workspace-level items are dispositioned in the workspace hand-over
+    notes.

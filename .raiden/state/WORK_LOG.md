@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-03 — Windows-era tooling review (OL-003)
+
+- After the move from a Windows checkout to Linux, swept tracked and ignored files, the commit hook and CI for Windows-specific tooling. No Windows scripts were found.
+- Filed three small Windows-era items as OL-003; the owner accepted the recommendations: removed the CRLF caveat from `AGENTS.md`, kept the carriage-return strip in the CNAME check and the `Thumbs.db` ignore rule. OL-003 closed. The standalone check passed.
+
 ## 2026-09-06 — Workspace audit remediation
 
 - Remediated all seven findings from `audit-reports/audit-2026-09-06-4aa0424.md` under explicit operator direction.

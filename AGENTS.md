@@ -9,7 +9,7 @@ No install or build step.
 - Standalone check: `bash scripts/verify-standalone.sh` (needs `bash` and ripgrep `rg`). It confirms required files, the `CNAME` value, no parent-workspace references, no unexpected outbound URLs and the CI least-privilege settings.
 - Preview: `python3 -m http.server 8123 --bind 127.0.0.1 --directory docs`, then open `http://127.0.0.1:8123/`.
 
-CI (`.github/workflows/verify-standalone.yml`) runs the standalone check on every push and pull request. On Windows with Git's `core.autocrlf` on, the script's workflow-permissions step fails because files are checked out with CRLF line endings; run it in a clone made with `-c core.autocrlf=false`, or on Linux.
+CI (`.github/workflows/verify-standalone.yml`) runs the standalone check on every push and pull request.
 
 ## Layout
 
@@ -36,7 +36,7 @@ This file and `.raiden/state/` are authoritative for this repo. Read in this ord
 2. The `## Active` section at the top of `.raiden/state/OPEN_LOOPS.md`: open, deferred and held items (statuses: `open`, `deferred`, `held: <who>`, `no-action`, `accepted`, `closed`).
 3. Only when needed: `DECISIONS.md` (IDs `D-0xx`) and `WORK_LOG.md` (history and evidence).
 
-Current picture: two items held for the owner. OL-001 (integrating the network map into the live site) waits for the owner to review `network-map/`; an agent can do the work once it's approved. OL-003 (Windows-era tooling and notes, each flagged for removal) waits for the owner's keep-or-remove decision per item. OL-002 is closed.
+Current picture: one item held for the owner. OL-001 (integrating the network map into the live site) waits for the owner to review `network-map/`; an agent can do the work once it's approved. OL-002 and OL-003 are closed.
 
 Update `CURRENT_STATE.md` and `OPEN_LOOPS.md` when you finish or pause work. Keep one home per fact and link evidence; don't paste it in. Never renumber or reuse a loop or decision ID. Medium+ audit findings become loops.
 
