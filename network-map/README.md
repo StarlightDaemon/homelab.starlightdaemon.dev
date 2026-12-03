@@ -16,10 +16,10 @@ Use this area for:
 
 Unless the operator explicitly says otherwise, do not change:
 
-- `../index.html`
-- `../css/homelab.css`
-- `../js/homelab.js`
-- `../assets/`
+- `../docs/index.html`
+- `../docs/css/homelab.css`
+- `../docs/js/homelab.js`
+- `../docs/assets/`
 
 ## Suggested Workflow
 
