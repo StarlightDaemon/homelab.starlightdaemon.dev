@@ -24,3 +24,7 @@ The repository's MIT license applies to the repository's original work and does 
 | `unraid.svg` | Unraid | https://unraid.net/ | `61411129e6c4e2ccf13002f93597bff2a4deb64b0605cd7313cc4274c9e3d5c3` |
 
 When an icon changes, update its checksum and provenance entry in the same change.
+
+## Inline interface icons
+
+The menu and interface glyphs in `docs/js/homelab.js` are separate from the product images above. Commit `99998ec` replaced the Lucide 0.468.0 CDN script with local SVG markup. The change records no source for each individual glyph. Confirm the origin and applicable attribution for these glyphs before redistributing them separately.
