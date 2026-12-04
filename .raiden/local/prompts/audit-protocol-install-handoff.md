@@ -1,3 +1,7 @@
+# Historical audit protocol installation handoff
+
+Historical migration record. For current work, follow the [repository instructions](../../../AGENTS.md).
+
 You are the homelab Instance agent, operating inside <workspace>/homelab.starlightdaemon.dev.
 
 Read first:

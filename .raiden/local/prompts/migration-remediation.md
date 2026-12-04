@@ -1,5 +1,7 @@
 # Migration Remediation Handoff — homelab.starlightdaemon.dev — Edict v0.4.0 Pre-Migration
 
+Historical migration record. For current work, follow the [repository instructions](../../../AGENTS.md).
+
 ## Prompt ID
 
 `raiden.shared.handoff.v1`
