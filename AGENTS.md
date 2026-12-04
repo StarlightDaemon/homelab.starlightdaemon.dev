@@ -14,15 +14,15 @@ CI (`.github/workflows/verify-standalone.yml`) runs the standalone check on ever
 ## Layout
 
 - `docs/`: the published site (`index.html`, `css/homelab.css`, `js/homelab.js`, `assets/`, `CNAME`, `.nojekyll`, `robots.txt`). Nothing outside `docs/` is served.
-- `network-map/`: unpublished workspace for network topology drafts
+- `network-map/`: public Git workspace for approved public topology details, outside the Pages site
 - `scripts/verify-standalone.sh`: the standalone check
 - `agent-docs/`: `OPERATOR_LOCK.md` (the lock rule, current) and `MIGRATION.md` (move or rebuild checklist). `STARTUP_NOTE.md` and `NEXT_AGENT_PROMPT.md` are older hand-over notes; this file supersedes them.
 - `.raiden/state/`: the project records (see below)
 
 ## Key rules
 
-- **The live site is locked.** Don't change `docs/index.html`, `docs/css/homelab.css`, `docs/js/homelab.js` or anything under `docs/assets/` unless the owner explicitly approves that change (`agent-docs/OPERATOR_LOCK.md`, D-003).
-- Draft and exploratory work, including the network map, goes in `network-map/` until the owner asks for integration (OL-001).
+- **The live site is locked.** Don't change `docs/index.html`, `docs/css/homelab.css`, `docs/js/homelab.js` or anything under `docs/assets/` unless the owner explicitly approves that change (`agent-docs/OPERATOR_LOCK.md`, D-002).
+- Only public-safe map material belongs in `network-map/`. Keep operational inventory outside this public repository. The owner approves integration into the site (OL-001).
 - Keep every runtime asset local and relative. The only intended outbound runtime URL is the site's own canonical URL; a new third-party script or style is a portability regression.
 - Never add references to a parent workspace path.
 - Main branch is `main`. Agent work goes on `<agent>/<task>` branches in their own worktrees. Pushing to `main` redeploys the site. See Standing delegation v1 in AGENTS.md.
@@ -36,7 +36,7 @@ This file and `.raiden/state/` are authoritative for this repo. Read in this ord
 2. The `## Active` section at the top of `.raiden/state/OPEN_LOOPS.md`: open, deferred and held items (statuses: `open`, `deferred`, `held: <who>`, `no-action`, `accepted`, `closed`).
 3. Only when needed: `DECISIONS.md` (IDs `D-0xx`) and `WORK_LOG.md` (history and evidence).
 
-Current picture: one item held for the owner. OL-001 (integrating the network map into the live site) waits for the owner to review `network-map/`; an agent can do the work once it's approved. OL-002 and OL-003 are closed.
+Use the Active section of `.raiden/state/OPEN_LOOPS.md` for outstanding decisions.
 
 Update `CURRENT_STATE.md` and `OPEN_LOOPS.md` when you finish or pause work. Keep one home per fact and link evidence; don't paste it in. Never renumber or reuse a loop or decision ID. Medium+ audit findings become loops.
 

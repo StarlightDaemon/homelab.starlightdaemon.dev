@@ -1,57 +1,10 @@
-# Topology Inventory
+# Public topology outline
 
-Use this file to collect the real network layout before drawing or generating a map.
+Use this outline to describe the network at the level approved for public disclosure. Keep the operational inventory outside this public repository. See the [public-data policy](../SECURITY.md).
 
-## Internet Edge
-
-- ISP:
-- Modem / ONT:
-- Public ingress path:
-- Cloudflare / tunnel details:
-
-## Core Network
-
-- Primary router / firewall:
-- Core switch:
-- Managed switches:
-- Wireless access points:
-
-## Segments
-
-- LAN subnet(s):
-- VLANs:
-- Guest network:
-- IoT network:
-- Management network:
-- VPN network(s):
-
-## Compute And Storage
-
-- Unraid host:
-- Proxmox node 1:
-- Proxmox node 2:
-- Proxmox node 3:
-- Other always-on hosts:
-
-## Service Placement
-
-- Reverse proxy:
-- DNS:
-- Media services:
-- Download services:
-- Monitoring:
-- Identity / auth:
-- Backups:
-
-## External Access
-
-- Public services exposed:
-- Internal-only services:
-- Remote admin path:
-- Failover notes:
-
-## Notes
-
-- Unknowns:
-- Planned changes:
-- Validation needed:
+| Part of the map | Public details to describe |
+| --- | --- |
+| Internet edge | General role of proxy, tunnel or VPN layers |
+| Core network | Hardware classes and switching or routing roles |
+| Compute and storage | Platform names, hardware classes and storage capacity |
+| Services | Service categories and their purpose |

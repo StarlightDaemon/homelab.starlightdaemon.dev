@@ -134,6 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         setMenuState(false);
 
+        window.matchMedia('(max-width: 900px)').addEventListener('change', () => setMenuState(false));
+
         menuButton.addEventListener('click', () => {
             const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
             setMenuState(!isOpen);

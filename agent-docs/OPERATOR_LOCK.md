@@ -8,24 +8,14 @@ Do not change the main site runtime unless the operator explicitly says to.
 
 Locked runtime scope:
 
-- `index.html`
-- `css/homelab.css`
-- `js/homelab.js`
-- `assets/`
+- `docs/index.html`
+- `docs/css/homelab.css`
+- `docs/js/homelab.js`
+- `docs/assets/`
 
 ## Default Work Location
 
-If the task is exploratory, draft-only, or intended to build a more accurate network map without changing the live site, work in:
-
-- `network-map/`
-
-That directory is the default safe workspace for:
-
-- topology notes
-- inventory capture
-- diagram drafts
-- exports
-- data files for future map generation
+Keep the operational inventory in private storage outside the repository. The `network-map/` directory is public on GitHub and holds drafts made from material the operator has approved for public disclosure. See the [public-data boundary](../SECURITY.md).
 
 ## Integration Rule
 

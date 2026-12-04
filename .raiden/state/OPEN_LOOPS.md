@@ -4,14 +4,15 @@
 
 ## Active
 
-- **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: the owner reviews `network-map/` and approves integration (the live files are locked until then). OL-002 and OL-003 are closed.
+- **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: a public-safe map exists and the owner approves its integration.
+- **OL-008 · held: owner** · Decide whether repository publication permissions should require successful PR checks for every publisher.
 
 ## OL-001
 
 - Title: Network map integration into live site
 - Status: held: owner (review and approval of `network-map/`)
 - Gate: operator
-- Why it matters: `network-map/` contains topology drafts that represent the intended live state of the site's network section, but they have not yet been reviewed and approved for integration.
+- Why it matters: `network-map/` contains an outline. A public-safe diagram or populated public summary still needs to be prepared and reviewed.
 - Owner: operator review required before integration; agent can do the work once approved.
 - Success condition: operator reviews `network-map/` content, approves integration, and the live site is updated and CI passes.
 
@@ -75,3 +76,28 @@
   - W3: kept (harmless ignore rule).
   - Workspace-level items are dispositioned in the workspace hand-over
     notes.
+
+## OL-004
+
+- Status: closed.
+- The topology template requested operational data in public Git. The template and contributor guidance now restrict entries to approved public information. The baseline template contained no inventory.
+
+## OL-005
+
+- Status: closed.
+- A historical startup prompt directed users to pass a write-capable credential through a conversation. The replacement directs maintainers to the configured authentication route.
+
+## OL-006
+
+- Status: closed.
+- The standalone verifier wrote to a predictable shared temporary file and could accept scanner errors. It now keeps matches in memory and propagates search failures. Isolated checks also cover missing or switched icons, the checkout pin and malformed custom-domain records.
+
+## OL-007
+
+- Status: closed with owner-approved site maintenance.
+- Small section and hero labels needed stronger foreground contrast. Narrow viewports and the desktop transition could overflow horizontally. Check the rendered site at both ends of the breakpoint when changing layout or colors.
+
+## OL-008
+
+- Status: held for the owner.
+- Review publication permissions against the desired PR and CI policy. The next decision is whether to adjust repository settings or retain the existing authorized publication route. Changing those controls requires separate approval.

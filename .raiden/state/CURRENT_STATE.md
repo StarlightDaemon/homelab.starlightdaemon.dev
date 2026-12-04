@@ -19,12 +19,13 @@ homelab.starlightdaemon.dev is a standalone static site documenting the Starligh
 - Site published from `docs/` via GitHub Pages (source: `main` / `/docs`; `docs/CNAME` and `docs/.nojekyll` present). Only `docs/` contents are served — repo-internal paths (`.raiden/`, `agent-docs/`, `network-map/`, etc.) are no longer live.
 - Live files: `docs/index.html`, `docs/css/homelab.css`, `docs/js/homelab.js`, `docs/assets/` — operator-locked (do not modify without explicit approval).
 - CI: standalone verification workflow (`.github/workflows/verify-standalone.yml`) runs `scripts/verify-standalone.sh` on push/PR.
-- `network-map/` workspace is active for network topology drafts — separate from the live site, not published.
+- `network-map/` contains a public-safe outline. GitHub exposes the directory in the public repository. Pages serves only `docs/`.
 - `agent-docs/MIGRATION.md` provides a quick-move/rebuild checklist if the repo needs to relocate.
 
 ## Open Items
 
 - OL-001
+- OL-008
 
 ## Known Constraints
 

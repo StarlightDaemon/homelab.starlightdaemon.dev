@@ -14,7 +14,7 @@ This repo is intended to remain portable and independently deployable. The site 
   - `docs/CNAME` - GitHub Pages custom domain
   - `docs/.nojekyll` - ensures GitHub Pages serves files as-is
   - `docs/robots.txt` - crawler policy for the published site
-- `network-map/` - separate workspace for network topology drafts and source data (not published; see `agent-docs/OPERATOR_LOCK.md`)
+- `network-map/` - public network-map drafts outside the GitHub Pages site (see [data policy](SECURITY.md))
 - `scripts/verify-standalone.sh` - portability check for local assets and repo metadata
 - `agent-docs/MIGRATION.md` - quick move / rebuild checklist
 
@@ -89,6 +89,4 @@ Then configure the repository's GitHub Pages custom domain to:
 
 See `agent-docs/MIGRATION.md` for the fast move / recovery checklist.
 
-For a quick human handoff and current-state summary, see `agent-docs/STARTUP_NOTE.md`.
-
-For a ready-to-paste kickoff brief for the next agent, see `agent-docs/NEXT_AGENT_PROMPT.md`.
+For the current handoff, start with the [repository instructions](AGENTS.md), [current state](.raiden/state/CURRENT_STATE.md), and [open work](.raiden/state/OPEN_LOOPS.md).

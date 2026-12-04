@@ -1,5 +1,10 @@
 # Work Log
 
+## 2026-12-03 — Repository audit and maintenance
+
+- Reviewed the published tree, repository history, public documentation, legacy prompts and verification controls. Updated disclosure guidance and verification checks. See OL-004 through OL-008 for dispositions.
+- The operator approved correcting label contrast, responsive layout and navigation, policy ordering and storage-snapshot dating. Network-map integration remains separate under OL-001.
+
 ## 2026-12-03 — Windows-era tooling review (OL-003)
 
 - After the move from a Windows checkout to Linux, swept tracked and ignored files, the commit hook and CI for Windows-specific tooling. No Windows scripts were found.

@@ -7,6 +7,23 @@ cd "$repo_root"
 
 command -v rg > /dev/null 2>&1 || { echo "error: rg (ripgrep) required"; exit 1; }
 
+# A clean search (1) is expected for prohibited patterns. Search errors (2)
+# must still fail the check, including in command substitutions.
+scan() {
+  rg "$@" || [[ $? == 1 ]]
+}
+
+reject_matches() {
+  local message=$1
+  local paths
+  shift
+  paths="$(scan --files-with-matches "$@")"
+  if [[ -n "$paths" ]]; then
+    printf '%s\n%s\n' "$message" "$paths" >&2
+    exit 1
+  fi
+}
+
 required_files=(
   "docs/index.html"
   "docs/robots.txt"
@@ -43,34 +60,27 @@ for path in "${preview_docs[@]}"; do
   fi
 done
 
-if rg --pcre2 -n 'python3 -m http\.server 8123(?! --bind 127\.0\.0\.1 --directory docs)' "${preview_docs[@]}"; then
-  echo "Found a preview command that may expose the repository root or bind beyond loopback." >&2
-  exit 1
-fi
+reject_matches "Found a preview command that may expose the repository root or bind beyond loopback." \
+  --pcre2 'python3 -m http\.server 8123(?! --bind 127\.0\.0\.1 --directory docs)' "${preview_docs[@]}"
 
 echo "Checking runtime files for parent-workspace references..."
-if rg -n "/Users/|file://|href=[\"']/|src=[\"']/|url\(/" docs/index.html docs/css docs/js >/tmp/homelab-verify-rg.txt 2>/dev/null; then
-  cat /tmp/homelab-verify-rg.txt >&2
-  echo "Found workspace-specific references." >&2
-  exit 1
-fi
+runtime_sources=(docs/index.html docs/css docs/js)
+reject_matches "Found workspace-specific references." \
+  "/Users/|file://|href=[\"']/|src=[\"']/|url\(/" "${runtime_sources[@]}"
 
 echo "Checking runtime files for unexpected outbound URLs..."
-outbound_urls=()
-while IFS= read -r line; do
-  outbound_urls+=("$line")
-done < <(rg -o --no-filename "https?://[^\"' )]+" docs/index.html docs/css docs/js | sort -u)
+outbound_urls="$(scan -o --no-filename "https?://[^\"' )]+" "${runtime_sources[@]}" | sort -u)"
 
 unexpected_urls=()
-for url in "${outbound_urls[@]}"; do
+while IFS= read -r url; do
   case "$url" in
-    http://www.w3.org/2000/svg|https://homelab.starlightdaemon.dev/)
+    ""|http://www.w3.org/2000/svg|https://homelab.starlightdaemon.dev/)
       ;;
     *)
       unexpected_urls+=("$url")
       ;;
   esac
-done
+done <<< "$outbound_urls"
 
 if (( ${#unexpected_urls[@]} > 0 )); then
   printf '%s\n' "${unexpected_urls[@]}" >&2
@@ -79,10 +89,8 @@ if (( ${#unexpected_urls[@]} > 0 )); then
 fi
 
 echo "Checking browser-policy and public-classification declarations..."
-if rg -n "frame-ancestors" docs/index.html; then
-  echo "frame-ancestors is ineffective in a meta-delivered CSP; document it in SECURITY.md instead." >&2
-  exit 1
-fi
+reject_matches "frame-ancestors is ineffective in a meta-delivered CSP; document it in SECURITY.md instead." \
+  "frame-ancestors" docs/index.html
 
 rg -Fq "Public Architecture Reference" docs/index.html || {
   echo "Missing public classification label in docs/index.html" >&2
@@ -128,7 +136,7 @@ echo "Checking CI least-privilege controls..."
 workflow=".github/workflows/verify-standalone.yml"
 rg -q '^permissions:$' "$workflow" || { echo "Missing workflow permissions block" >&2; exit 1; }
 rg -q '^  contents: read$' "$workflow" || { echo "Workflow contents permission is not read-only" >&2; exit 1; }
-rg -q 'uses: actions/checkout@[0-9a-f]{40} # v7\.0\.1$' "$workflow" || {
+rg -Fxq '        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1' "$workflow" || {
   echo "Checkout must remain pinned to the reviewed v7.0.1 commit" >&2
   exit 1
 }
@@ -167,21 +175,21 @@ for path in ".env.example" ".env.production.example"; do
 done
 
 echo "Checking third-party icon register..."
-while IFS= read -r path; do
-  name="$(basename "$path")"
-  checksum="$(sha256sum "$path" | awk '{print $1}')"
-  if ! rg -Fq "\`$name\`" THIRD_PARTY_NOTICES.md; then
-    echo "Missing third-party notice entry for $name" >&2
-    exit 1
-  fi
-  if ! rg -Fq "\`$checksum\`" THIRD_PARTY_NOTICES.md; then
-    echo "Third-party notice checksum is stale for $name" >&2
-    exit 1
-  fi
-done < <(find docs/assets/tool-icons -maxdepth 1 -type f | sort)
+# Compare complete manifests so missing files and mismatched rows both fail.
+registered_icons="$(awk -F '[[:space:]]*[|][[:space:]]*' '/^\| `/ {
+  gsub(/`/, "", $2)
+  gsub(/`/, "", $5)
+  print $5 "  " $2
+}' THIRD_PARTY_NOTICES.md | LC_ALL=C sort)"
+actual_icons="$(cd docs/assets/tool-icons && sha256sum -- * | LC_ALL=C sort)"
+if [[ "$registered_icons" != "$actual_icons" ]]; then
+  echo "Third-party icon files and registered checksums differ." >&2
+  diff -u <(printf '%s\n' "$registered_icons") <(printf '%s\n' "$actual_icons") >&2
+  exit 1
+fi
 
 echo "Checking CNAME..."
-if [[ "$(tr -d '\r\n' < docs/CNAME)" != "homelab.starlightdaemon.dev" ]]; then
+if ! awk '{ sub(/\r$/, "") } NR != 1 || $0 != "homelab.starlightdaemon.dev" { exit 1 } END { if (NR == 0) exit 1 }' docs/CNAME; then
   echo "Unexpected CNAME value." >&2
   exit 1
 fi
