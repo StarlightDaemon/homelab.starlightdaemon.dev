@@ -1,16 +1,6 @@
 # Network Map Workspace
 
-This directory is the default workspace for a more accurate network map that accompanies the homelab site without changing the current live site.
-
-## Scope
-
-Use this area for:
-
-- topology notes
-- source-of-truth inventory
-- draft diagrams
-- exported assets
-- future map prototypes
+This directory is public on GitHub. GitHub Pages serves the separate `docs/` tree. Use this directory for public diagrams and prototypes based on approved descriptions of hardware and service roles.
 
 ## Do Not Touch
 
@@ -23,6 +13,7 @@ Unless the operator explicitly says otherwise, do not change:
 
 ## Suggested Workflow
 
-1. Record the real network layout in `topology-inventory.md`.
-2. Add draft assets or map source files in this directory.
-3. Keep integration separate until the operator asks for live-site changes.
+1. Collect and verify the real network layout in private storage outside this repository.
+2. Have the operator review the proposed public description. Use the [public map outline](topology-inventory.md) to draft the map from approved material.
+3. Check diagrams and exports against the [public-data policy](../SECURITY.md) before committing.
+4. Obtain separate operator approval before integrating the map into the Pages site.

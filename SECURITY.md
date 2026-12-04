@@ -4,7 +4,9 @@
 
 This repository publishes a deliberately public, read-only architecture reference from `docs/`. The published page may identify product names, hardware classes, storage capacity, service roles, and the use of proxy, tunnel, and VPN layers.
 
-The published tree must not contain credentials, API keys, public or private IP addresses, internal hostnames, populated network topology, administrative URLs, account identifiers, or recovery material. Operational topology remains outside `docs/` until the operator explicitly approves a reviewed public version.
+Every pushed branch of this repository is public, including files outside the GitHub Pages directory. Keep credentials, API keys, infrastructure IP addresses, internal hostnames, raw network inventories, administrative URLs, private account identifiers, and recovery material in private storage outside the repository. Review diagrams, exports, and their metadata for these details before committing.
+
+Only operator-approved public descriptions of the network belong in `network-map/`. Integration into the Pages site requires separate approval under the [operator lock](agent-docs/OPERATOR_LOCK.md).
 
 ## Browser policy and hosting limitation
 
