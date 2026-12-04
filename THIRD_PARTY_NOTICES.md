@@ -27,4 +27,6 @@ When an icon changes, update its checksum and provenance entry in the same chang
 
 ## Inline interface icons
 
-The menu and interface glyphs in `docs/js/homelab.js` are separate from the product images above. Commit `99998ec` replaced the Lucide 0.468.0 CDN script with local SVG markup. The change records no source for each individual glyph. Confirm the origin and applicable attribution for these glyphs before redistributing them separately.
+Commit `99998ec` replaced the Lucide 0.468.0 CDN script with 15 local glyph definitions in `docs/js/homelab.js`. Comparing SVG element names and attributes against that release confirmed all three lines of the menu glyph match. The info and shield-check glyphs each share one element with their namesakes. The other 12 had no identical elements under this comparison. Different path encodings can draw the same shape, and the commit does not document individual authorship.
+
+The distributed JavaScript includes the Lucide copyright and permission notice and the Feather MIT notice for the upstream collection’s Feather portions. [Lucide 0.468.0 menu](https://github.com/lucide-icons/lucide/blob/0.468.0/icons/menu.svg) · [Lucide release license](https://github.com/lucide-icons/lucide/blob/0.468.0/LICENSE) · [Feather license](https://github.com/feathericons/feather/blob/v4.29.2/LICENSE)
