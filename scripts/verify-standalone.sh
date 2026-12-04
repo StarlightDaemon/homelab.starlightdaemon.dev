@@ -176,7 +176,7 @@ done
 
 echo "Checking third-party icon register..."
 # Compare complete manifests so missing files and mismatched rows both fail.
-registered_icons="$(awk -F '[[:space:]]*\|[[:space:]]*' '/^\| `/ {
+registered_icons="$(awk -F '[[:space:]]*[|][[:space:]]*' '/^\| `/ {
   gsub(/`/, "", $2)
   gsub(/`/, "", $5)
   print $5 "  " $2
