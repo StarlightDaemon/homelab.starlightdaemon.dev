@@ -40,7 +40,7 @@ The repo is expected to stay self-contained:
 - The brand logo loads from `docs/assets/thinker-logo.png`.
 - Tool icons load from `docs/assets/tool-icons/`.
 - Mobile navigation still opens and closes.
-- Workflow tabs still switch content correctly.
+- The Workflows link reaches the media workflow diagram. Check for overlapping cards at intermediate widths.
 - `docs/CNAME` still contains `homelab.starlightdaemon.dev`.
 
 ## GitHub Pages Notes
