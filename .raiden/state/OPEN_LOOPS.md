@@ -6,7 +6,6 @@
 
 - **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: a public-safe map exists and the owner approves its integration.
 - **OL-008 · held: owner** · Decide whether repository publication permissions should require successful PR checks for every publisher.
-- **OL-009 · held: owner** · Approve [responsive CSS repairs](#ol-009) before editing the locked stylesheet.
 
 ## OL-001
 
@@ -105,9 +104,8 @@
 
 ## OL-009
 
-- Status: held for the owner. Approve changes to `docs/css/homelab.css` before implementation.
-- At 375px the Remote Access labels exceed the available width. At 1000px the workflow side column covers the main card. At 1100px the wordmark overlaps the first navigation link.
-- Reflow the pills and workflow cards and collapse the navigation badge earlier. Verify clear labels and non-overlapping rectangles at these widths and on both sides of each breakpoint. See the [work log](WORK_LOG.md#2026-12-19).
+- Status: closed for implementation and local verification. The owner approved the three stylesheet repairs. Publication requires separate approval.
+- The workflow branch now fits below the main card until the full connector fits beside it. Navigation reserves space for the wordmark and Remote Access labels stack on small screens. See [browser verification](WORK_LOG.md#ol-009-responsive-layout).
 
 ## OL-010
 

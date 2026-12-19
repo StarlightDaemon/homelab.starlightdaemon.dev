@@ -26,7 +26,6 @@ homelab.starlightdaemon.dev is a standalone static site documenting the Starligh
 
 - OL-001
 - OL-008
-- [OL-009](OPEN_LOOPS.md#ol-009) — responsive layout approval
 
 ## Known Constraints
 

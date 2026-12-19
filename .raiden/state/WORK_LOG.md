@@ -2,6 +2,14 @@
 
 ## 2026-12-19
 
+### OL-009 responsive layout
+
+- Chrome 158 on Linux checked every integer viewport width from 320 through 1440 CSS pixels, plus 1536 and 1920. No page overflow, navigation collisions, overlapping workflow cards, misplaced branch connectors or clipped Remote Access labels were detected.
+- At 375px each Remote Access pill had 260px of interior width. At 1000px the side cards started 16px below Media Managers. At 1100px the first navigation link cleared the wordmark by 169px.
+- Verified keyboard activation of the menu at 375, 460, 461 and 900px and its reset at 901px. Desktop links took focus at 901, 1100, 1240 and 1241px. Standalone verification, all five regression tests and JavaScript syntax passed.
+
+### Audit baseline
+
 - Local Chrome measurements at 70454f0 confirmed the layout defects in OL-009. At 1000px the workflow overlap was 109px. At 1100px the navigation overlap was 18px. At 375px the three 80px pill interiors needed 109, 92 and 105px.
 - Followed up on verifier coverage in OL-010 and corrected recovery instructions. No site or workflow edits.
 - Earlier maintenance in PR #5 (70454f0) added notices for the inline icons.

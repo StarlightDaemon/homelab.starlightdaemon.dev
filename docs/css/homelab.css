@@ -761,6 +761,7 @@ button {
 }
 
 .lab-system-tree {
+    container-type: inline-size;
     position: relative;
     max-width: 80rem;
     margin: 0 auto;
@@ -851,13 +852,11 @@ button {
 }
 
 .lab-system-side-column {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 14rem;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+    max-width: 42rem;
+    margin: 1rem auto 0;
 }
 
 .lab-system-stage-branch .lab-system-side-node {
@@ -869,24 +868,36 @@ button {
     margin: 0;
 }
 
-.lab-system-side-node::before {
-    content: '';
-    position: absolute;
-    left: -2.85rem;
-    top: 50%;
-    width: 2.85rem;
-    border-top: 2px solid var(--lab-border-strong);
-    transform: translateY(-50%);
-}
+/* Center the 42rem card with room for a 14rem branch and 2.85rem connector on either side. */
+@container (min-width: 75.7rem) {
+    .lab-system-side-column {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 14rem;
+        grid-template-columns: 1fr;
+        margin: 0;
+    }
 
-.lab-system-stage-branch .lab-system-side-node-child::before {
-    left: 50%;
-    top: -1rem;
-    width: 0;
-    height: 1rem;
-    border-left: 2px solid var(--lab-border-strong);
-    border-top: none;
-    transform: none;
+    .lab-system-side-node::before {
+        content: '';
+        position: absolute;
+        left: -2.85rem;
+        top: 50%;
+        width: 2.85rem;
+        border-top: 2px solid var(--lab-border-strong);
+        transform: translateY(-50%);
+    }
+
+    .lab-system-stage-branch .lab-system-side-node-child::before {
+        left: 50%;
+        top: -1rem;
+        width: 0;
+        height: 1rem;
+        border-left: 2px solid var(--lab-border-strong);
+        border-top: none;
+        transform: none;
+    }
 }
 
 .lab-system-side-column .lab-system-side-leaf {
@@ -1275,9 +1286,15 @@ button {
     }
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 1240px) {
     .lab-nav-meta {
         display: none;
+    }
+}
+
+@media (max-width: 1000px) {
+    .lab-nav-links {
+        gap: 1rem;
     }
 }
 
@@ -1344,8 +1361,7 @@ button {
 
     .lab-system-tree::before,
     .lab-system-node::before,
-    .lab-system-node::after,
-    .lab-system-side-node::before {
+    .lab-system-node::after {
         display: none;
     }
 
@@ -1364,20 +1380,6 @@ button {
         margin-bottom: 1rem;
     }
 
-    .lab-system-side-column {
-        position: static;
-        transform: none;
-        width: auto;
-    }
-
-    .lab-system-stage-branch .lab-system-side-node {
-        position: static;
-        top: auto;
-        right: auto;
-        width: auto;
-        transform: none;
-    }
-
     .lab-system-node-entry {
         margin-bottom: 1rem;
     }
@@ -1388,6 +1390,8 @@ button {
         font-size: 1.25rem;
     }
 
+    .lab-system-side-column,
+    .lab-system-chips-remote,
     .lab-system-cluster,
     .lab-system-cluster-wide {
         grid-template-columns: 1fr;
@@ -1399,7 +1403,7 @@ button {
     }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 460px) {
     .lab-nav-inner,
     .lab-brand {
         gap: 0.5rem;
@@ -1418,7 +1422,9 @@ button {
     .lab-menu-button {
         flex-shrink: 0;
     }
+}
 
+@media (max-width: 400px) {
     .lab-hero h1 {
         font-size: 2.25rem;
     }
