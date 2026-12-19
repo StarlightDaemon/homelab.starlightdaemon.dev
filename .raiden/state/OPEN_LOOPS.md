@@ -5,7 +5,7 @@
 ## Active
 
 - **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: a public-safe map exists and the owner approves its integration.
-- **OL-008 · held: owner** · Decide whether repository publication permissions should require successful PR checks for every publisher.
+- **OL-008 · held: repository administrator** · Apply and verify the [approved publication protections](#ol-008).
 
 ## OL-001
 
@@ -99,8 +99,9 @@
 
 ## OL-008
 
-- Status: held for the owner.
-- Review publication permissions against the desired PR and CI policy. The next decision is whether to adjust repository settings or retain the existing authorized publication route. Changing those controls requires separate approval.
+- Status: held for a repository administrator. The owner approved the policy. The [publication rule](../../AGENTS.md#publication-surface) covers every main merge because [Pages rebuilt after a records and tooling change](https://github.com/StarlightDaemon/homelab.starlightdaemon.dev/actions/runs/50530207269).
+- Apply the approved policy to [protect-main](https://github.com/StarlightDaemon/homelab.starlightdaemon.dev/rules/16458457). Target only `main`, with no bypass actors. Block deletion and force pushes. Require a PR with zero mandatory approvals and the GitHub Actions `verify` check, without requiring an up-to-date branch.
+- Confirm the effective rules for `main` and agent branches by reading them back. Verify that the main commit and Pages deployment are unchanged. Keep publication approval separate from automated checks.
 
 ## OL-009
 
