@@ -5,7 +5,13 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
-command -v rg > /dev/null 2>&1 || { echo "error: rg (ripgrep) required"; exit 1; }
+for tool in rg python3 git awk sha256sum sort diff; do
+  command -v "$tool" >/dev/null || { echo "Missing required tool: $tool" >&2; exit 1; }
+done
+if [[ "$(git rev-parse --show-toplevel 2>/dev/null)" != "$repo_root" ]]; then
+  echo "Run verification from a Git checkout of this repository." >&2
+  exit 1
+fi
 
 # A clean search (1) is expected for prohibited patterns. Search errors (2)
 # must still fail the check, including in command substitutions.
@@ -63,30 +69,17 @@ done
 reject_matches "Found a preview command that may expose the repository root or bind beyond loopback." \
   --pcre2 'python3 -m http\.server 8123(?! --bind 127\.0\.0\.1 --directory docs)' "${preview_docs[@]}"
 
-echo "Checking runtime files for parent-workspace references..."
-runtime_sources=(docs/index.html docs/css docs/js)
+echo "Checking published files, local references and browser policy..."
+python3 scripts/verify-runtime.py
+
+runtime_sources=(docs/index.html docs/css/homelab.css docs/js/homelab.js)
 reject_matches "Found workspace-specific references." \
-  "/Users/|file://|href=[\"']/|src=[\"']/|url\(/" "${runtime_sources[@]}"
+  -i '/(Users|home)/|file:|[a-z]:\\' "${runtime_sources[@]}"
 
-echo "Checking runtime files for unexpected outbound URLs..."
-outbound_urls="$(scan -o --no-filename "https?://[^\"' )]+" "${runtime_sources[@]}" | sort -u)"
-
-unexpected_urls=()
-while IFS= read -r url; do
-  case "$url" in
-    ""|http://www.w3.org/2000/svg|https://homelab.starlightdaemon.dev/)
-      ;;
-    *)
-      unexpected_urls+=("$url")
-      ;;
-  esac
-done <<< "$outbound_urls"
-
-if (( ${#unexpected_urls[@]} > 0 )); then
-  printf '%s\n' "${unexpected_urls[@]}" >&2
-  echo "Found unexpected outbound runtime URLs." >&2
-  exit 1
-fi
+# Permit only the exact canonical URL and SVG namespace, including in JS.
+reject_matches "Found unexpected outbound runtime URLs." \
+  --pcre2 "(?!https://homelab\\.starlightdaemon\\.dev/[\"']|http://www\\.w3\\.org/2000/svg[\"'])(?i:https?):" \
+  "${runtime_sources[@]}"
 
 echo "Checking browser-policy and public-classification declarations..."
 reject_matches "frame-ancestors is ineffective in a meta-delivered CSP; document it in SECURITY.md instead." \
@@ -144,6 +137,13 @@ rg -q '^          persist-credentials: false$' "$workflow" || {
   echo "Checkout credentials must not persist after checkout" >&2
   exit 1
 }
+
+# Positive checks alone cannot exclude added permissions, jobs or actions.
+# Review the complete workflow before updating this digest.
+if ! echo "4ab33927a97413f1890ab36c17f9c5a5f2110e3da598fed0fbeb6e5e51eaf4c6  $workflow" | sha256sum --check --status; then
+  echo "Workflow differs from the reviewed version. Check permissions, actions and steps." >&2
+  exit 1
+fi
 
 echo "Checking secret-file ignore coverage..."
 secret_samples=(

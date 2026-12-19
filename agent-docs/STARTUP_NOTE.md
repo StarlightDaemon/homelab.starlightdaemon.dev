@@ -1,5 +1,7 @@
 # Startup Note
 
+> Historical note. Start with the [current repository instructions](../AGENTS.md) for claims, operator approval and publication rules.
+
 ## Purpose
 
 This repository has been moved into its own workspace and is being kept quick to recover and redeploy.

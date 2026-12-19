@@ -1,6 +1,8 @@
 # Next Agent Prompt
 
-Use this as the opening prompt for the next agent working on the homelab separation effort.
+> Historical note. Start with the [current repository instructions](../AGENTS.md) for claims, operator approval and publication rules.
+
+The following prompt records the earlier separation effort.
 
 ## Recommended Prompt
 

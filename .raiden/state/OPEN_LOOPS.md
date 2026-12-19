@@ -6,6 +6,7 @@
 
 - **OL-001 · held: owner · gate: owner** · Integrate the network map into the live site. Restarts when: a public-safe map exists and the owner approves its integration.
 - **OL-008 · held: owner** · Decide whether repository publication permissions should require successful PR checks for every publisher.
+- **OL-009 · held: owner** · Approve [responsive CSS repairs](#ol-009) before editing the locked stylesheet.
 
 ## OL-001
 
@@ -101,3 +102,13 @@
 
 - Status: held for the owner.
 - Review publication permissions against the desired PR and CI policy. The next decision is whether to adjust repository settings or retain the existing authorized publication route. Changing those controls requires separate approval.
+
+## OL-009
+
+- Status: held for the owner. Approve changes to `docs/css/homelab.css` before implementation.
+- At 375px the Remote Access labels exceed the available width. At 1000px the workflow side column covers the main card. At 1100px the wordmark overlaps the first navigation link.
+- Reflow the pills and workflow cards and collapse the navigation badge earlier. Verify clear labels and non-overlapping rectangles at these widths and on both sides of each breakpoint. See the [work log](WORK_LOG.md#2026-12-19).
+
+## OL-010
+
+- Status: closed. The verifier missed policy, file and reference regressions and printed unexpected URLs. The [regression suite](../../scripts/test-standalone.py) checks rejection and redaction on temporary copies.

@@ -9,7 +9,7 @@ This repo is intended to remain portable and independently deployable. The site 
 - `docs/` - published GitHub Pages site (source: `/docs` on `main`); nothing outside this directory is served
   - `docs/index.html` - main page
   - `docs/css/homelab.css` - page styling
-  - `docs/js/homelab.js` - mobile nav and workflow tabs
+  - `docs/js/homelab.js` - mobile navigation, inline icons and footer year
   - `docs/assets/` - logo and tool icons used by the site
   - `docs/CNAME` - GitHub Pages custom domain
   - `docs/.nojekyll` - ensures GitHub Pages serves files as-is
@@ -48,13 +48,20 @@ Open `http://127.0.0.1:8123/`.
 
 ## Standalone Verification
 
-**Prerequisites:** `bash`, `rg` (ripgrep).
+Use a Git checkout with Bash, Python 3.9 or newer, ripgrep with PCRE2, Git, awk, sort, sha256sum and diff. The site itself needs no installation or build step.
 
 ```bash
 bash scripts/verify-standalone.sh
 ```
 
-This confirms required files exist, the `CNAME` value is correct, no workspace-specific references were introduced, and no unexpected outbound runtime URLs were added.
+The verifier checks the published file list, local HTML and CSS references, navigation targets, browser policy, icon checksums and custom domain. It also checks the reviewed workflow digest. After an approved workflow change, review the entire file and update the digest in `scripts/verify-standalone.sh` using `sha256sum .github/workflows/verify-standalone.yml`. This detects accidental changes. Repository permissions and required reviews remain separate controls.
+
+Run the verifier regression tests on temporary copies and check JavaScript syntax locally (Node.js required for the second command).
+
+```bash
+python3 scripts/test-standalone.py
+node --check docs/js/homelab.js
+```
 
 ## Security and Third-Party Assets
 

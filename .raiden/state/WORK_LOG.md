@@ -1,5 +1,11 @@
 # Work Log
 
+## 2026-12-19
+
+- Local Chrome measurements at 70454f0 confirmed the layout defects in OL-009. At 1000px the workflow overlap was 109px. At 1100px the navigation overlap was 18px. At 375px the three 80px pill interiors needed 109, 92 and 105px.
+- Followed up on verifier coverage in OL-010 and corrected recovery instructions. No site or workflow edits.
+- Earlier maintenance in PR #5 (70454f0) added notices for the inline icons.
+
 ## 2026-12-03 — Repository audit and maintenance
 
 - Reviewed the published tree, repository history, public documentation, legacy prompts and verification controls. Updated disclosure guidance and verification checks. See OL-004 through OL-008 for dispositions.
