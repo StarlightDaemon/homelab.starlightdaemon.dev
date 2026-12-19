@@ -54,15 +54,14 @@ Do without asking, then report once at the end of the task:
 - Create agent branches (claude/*, codex/*, gemini/*); commit, rebase,
   fast-forward and merge them. Create agent worktrees.
 - Push agent branches (never force). Open and update PRs; enable auto-fix.
-- Merge a PR into the default branch when all checks pass, no review
-  requests changes, and the merge doesn't publish (see Publication surface).
 - Delete agent branches, local and remote, once their commits are in the
   default branch or another pushed branch.
 - Keep records current: HANDOFF, OPEN-LOOPS, CHANGELOG and any doc that
   describes branch or PR state.
 
 Ask once, in one message listing everything pending:
-- Tags, releases, leaving a -dev version, or any merge that publishes.
+- Every merge to `main`, including documentation, tooling and records changes.
+- Tags, releases, leaving a -dev version, or any other merge that publishes.
 - Force push, or rewriting history that's already pushed.
 - Any other deletion: worktrees, backup refs, files or branches an agent
   didn't create, commits that exist nowhere else.
@@ -75,4 +74,6 @@ Stop and report: failing checks you can't fix within the task, conflicts in
 files StarlightDaemon is editing, or anything this section doesn't cover.
 
 ### Publication surface
-A merge to `main` that changes anything under `docs/` publishes it: GitHub Pages serves only the `docs/` folder of `main` as the live site https://homelab.starlightdaemon.dev/. Treat such merges as gated; the live-site lock above still applies. Other merges publish nothing.
+Treat every merge to `main` as a publication event. GitHub Pages serves `main:/docs` at https://homelab.starlightdaemon.dev/ and can rebuild even when `docs/` is unchanged.
+
+Use a pull request. Merge only after all checks pass, no review requests changes and the owner explicitly approves publication of that PR. Approval to edit locked files or repository settings does not grant publication approval. Never push directly to `main` or bypass its protections.
